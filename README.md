@@ -4,13 +4,17 @@ A one-page travel site for first-time visitors to India.
 
 Plain HTML, CSS and a small amount of JavaScript. No framework, no build step, no backend.
 
+## Live demo
+
+https://beyontrix-travel-website.vercel.app/
+
 ## Run it
 
 Keep all the files together in one folder, then open `index.html` in a browser. If you open `index.html` on its own, the styles will not load.
 
 ## Files
 
-- `index.html` – hero, route bar, three chapters (Agra, Jaipur, Kerala), the seasonal tip, credits
+- `index.html` – hero, route bar, three chapters (Agra, Jaipur, Kerala), the seasonal tip, and footer
 - `styles.css` – all styling; colours and fonts are variables at the top
 - `script.js` – hero slideshow, solid header on scroll, and page interactions
 
