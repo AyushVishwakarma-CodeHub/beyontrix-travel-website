@@ -1,0 +1,726 @@
+/* ==========================================================
+   Ten days in India
+   The photos lead. Colour comes from the places: marigold for
+   Agra, rose for Jaipur, leaf green for Kerala, on night-indigo.
+   Motion borrows from travel itself: a flight path, a departures
+   board, passport stamps and a journey tracker.
+   ========================================================== */
+
+:root {
+  --indigo: #161b3d;
+  --indigo-deep: #0f1330;
+  --marigold: #f2a31b;
+  --rose: #d4577b;
+  --leaf: #2f6b4f;
+  --leaf-light: #3f9a6f;
+  --rain: #7f8bc9;
+  --paper: #eceef3;
+  --text: #1b1f3a;
+  --muted: #4a5070;
+
+  --display: "Rozha One", "Tiro Devanagari Hindi", Georgia, serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max: 72rem;
+  --edge: max(var(--gutter), calc((100vw - var(--max)) / 2)); /* aligns everything to one column */
+  --step: clamp(4rem, 9vw, 7rem);
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 2.5rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, dl, dd, figure, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.6rem 1rem;
+  background: var(--marigold);
+  color: var(--indigo);
+  font-weight: 600;
+}
+.skip:focus { top: 1rem; }
+
+/* text for screen readers where the visible version is built by script */
+.js .flapword > .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Header: clear over the hero, solid after it ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem var(--edge);
+  color: #fff;
+  background: linear-gradient(to bottom, rgba(10, 12, 30, 0.65), rgba(10, 12, 30, 0));
+  transition: background-color 0.3s ease;
+}
+.site-header.is-solid { background: var(--indigo); }
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark span { color: var(--marigold); margin-left: 0.4rem; }
+
+.site-header nav { display: flex; gap: clamp(1rem, 2.6vw, 2rem); }
+.site-header nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+}
+.site-header nav a:hover { border-bottom-color: var(--marigold); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  background: var(--indigo);
+  overflow: hidden;
+}
+
+.hero__slides, .slide { position: absolute; inset: 0; }
+.hero__slides { will-change: transform; }
+.slide { opacity: 0; transition: opacity 1.4s ease; }
+.slide.is-active { opacity: 1; }
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.07);
+  transition: transform 9s ease-out;
+}
+.slide.is-active img { transform: scale(1); }
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(10, 12, 30, 0.9) 0%, rgba(10, 12, 30, 0.55) 40%, rgba(10, 12, 30, 0.15) 75%);
+}
+
+.hero__flight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  padding: 8rem var(--edge) clamp(2.5rem, 7vh, 4.5rem);
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+
+.hero__lede {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 1rem 1.8rem;
+  background: var(--marigold);
+  color: var(--indigo);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.button:hover { background: #ffc044; transform: translateY(-2px); }
+
+/* choose which stop's photo to see */
+.hero__tabs { display: flex; gap: 1.5rem; }
+.hero__tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-top: 3px solid rgba(255, 255, 255, 0.35);
+  padding: 0.7rem 0 0;
+  min-width: 4.5rem;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.hero__tab:hover { color: #fff; }
+.hero__tab.is-active { color: #fff; border-top-color: var(--marigold); }
+
+/* ---------- Route: a departures board ---------- */
+.route { padding: var(--step) var(--edge) calc(var(--step) * 0.8); }
+.route__inner { max-width: var(--max); }
+
+.route__intro { max-width: 40rem; margin-bottom: 2.5rem; }
+.route__intro h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.route__intro p { color: var(--muted); }
+
+.board {
+  background: var(--indigo-deep);
+  color: var(--marigold);
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  font-family: var(--mono);
+  box-shadow: 0 18px 40px -20px rgba(15, 19, 48, 0.7);
+}
+
+.board__head { display: none; }
+
+.board__row {
+  --stripe: var(--marigold);
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  grid-template-areas:
+    "day to"
+    ". see"
+    ". how";
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem 1rem 1.1rem;
+  border-left: 6px solid var(--stripe);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.board__row + .board__row { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.board__row:hover { background: rgba(255, 255, 255, 0.06); }
+.board__row--jaipur { --stripe: var(--rose); }
+.board__row--kerala { --stripe: var(--leaf-light); }
+
+.board__day { grid-area: day; }
+.board__to  { grid-area: to; }
+.board__see { grid-area: see; }
+.board__how { grid-area: how; font-family: var(--body); font-size: 0.95rem; color: rgba(236, 238, 243, 0.78); }
+
+/* every letter sits in its own little flap */
+.flapword { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.flapword__cells { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.flap {
+  position: relative;
+  display: inline-block;
+  min-width: 1.15em;
+  padding: 0.35em 0.25em;
+  background: #1d2352;
+  border-radius: 3px;
+  color: #ffcf6b;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-align: center;
+}
+.flap::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.flap--space { background: none; min-width: 0.6em; }
+.flap--space::after { display: none; }
+
+/* ---------- Chapters (one per stop) ---------- */
+.chapter--agra   { --accent: var(--marigold); --tint: var(--paper); }
+.chapter--jaipur { --accent: var(--rose);     --tint: #f5e8ea; }
+.chapter--kerala { --accent: var(--leaf);     --tint: #e3efe8; }
+
+.chapter { background: var(--tint); }
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 78vh, 46rem);
+  color: #fff;
+  background: var(--indigo);
+  overflow: hidden;
+}
+.band__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.25);   /* extra size so the parallax shift never shows an edge */
+  will-change: transform;
+}
+.band__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 12, 30, 0.82) 0%, rgba(10, 12, 30, 0.3) 50%, rgba(10, 12, 30, 0.1) 100%);
+}
+.band__text {
+  position: relative;
+  width: 100%;
+  padding: 6rem var(--edge) clamp(2rem, 5vw, 3.5rem);
+}
+
+/* a passport stamp that lands when you arrive */
+.stamp {
+  position: absolute;
+  top: 5.25rem;
+  right: var(--edge);
+  width: clamp(6rem, 12vw, 9rem);
+  height: auto;
+  color: rgba(255, 255, 255, 0.92);
+  transform: rotate(-12deg);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  margin-bottom: 0.9rem;
+  background: var(--accent);
+  color: var(--indigo);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.chapter--kerala .chip { color: #fff; }
+
+.band h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(4.5rem, 17vw, 11rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.band h2 .ch { display: inline-block; }
+.band__tag {
+  margin-top: 1rem;
+  max-width: 30rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.chapter__body {
+  padding: var(--step) var(--edge);
+  display: grid;
+  gap: 3rem;
+}
+
+.chapter__copy { max-width: 34rem; }
+.chapter__copy h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  line-height: 1.15;
+  margin-bottom: 1.1rem;
+}
+.chapter__copy h3 span { display: block; margin-top: 0.3rem; font-size: 1rem; color: var(--muted); }
+.chapter__copy p { color: var(--muted); }
+.chapter__copy p + p { margin-top: 1rem; }
+
+.chapter__copy .note {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+.chapter__copy .note::before {      /* the line in the stop's colour */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.chapter__side { max-width: 26rem; }
+
+/* arch-cropped secondary photo, with an offset layer in the stop's colour */
+.arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin: 0 0.9rem 0.9rem 0;
+}
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  clip-path: url(#arch-shape);
+  transform: translate(0.9rem, 0.9rem);
+}
+.arch img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: url(#arch-shape);
+  background: rgba(22, 27, 61, 0.12);
+}
+
+.facts { margin-top: 1.75rem; }
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(27, 31, 58, 0.18);
+}
+.facts div:last-child { border-bottom: 1px solid rgba(27, 31, 58, 0.18); }
+.facts dt { font-weight: 600; }
+.facts dd { color: var(--muted); }
+
+/* ---------- The one tip ---------- */
+.when {
+  background: var(--indigo);
+  color: var(--paper);
+  padding: var(--step) var(--edge);
+}
+.when__inner { display: grid; gap: 3rem; max-width: var(--max); }
+
+.when h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  line-height: 1.1;
+  max-width: 20ch;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+.when__text p { max-width: 34rem; color: rgba(236, 238, 243, 0.82); }
+
+.seasons { max-width: 34rem; }
+.seasons__months, .seasons__row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+.seasons__months span {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(236, 238, 243, 0.7);
+}
+.seasons__label { margin: 1rem 0 0.3rem; font-weight: 600; font-size: 0.95rem; }
+.seasons i { display: block; border-radius: 2px; }
+.seasons__row i { height: 2.25rem; }
+.good { background: var(--leaf-light); }
+.hot  { background: var(--marigold); }
+.rain { background: var(--rain); }
+
+.seasons__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-size: 0.9rem; }
+.seasons__legend li { display: flex; align-items: center; gap: 0.5rem; }
+.seasons__legend i { width: 0.9rem; height: 0.9rem; }
+.seasons__note { margin-top: 1rem; font-size: 0.9rem; color: rgba(236, 238, 243, 0.75); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--indigo-deep);
+  color: rgba(236, 238, 243, 0.82);
+  padding: 3.5rem var(--edge) 3rem;
+  font-size: 0.95rem;
+}
+.site-footer__grid { max-width: var(--max); display: grid; gap: 2.5rem; }
+.footer__title { font-family: var(--display); font-size: 1.3rem; color: var(--paper); margin-bottom: 0.6rem; }
+.site-footer a { text-underline-offset: 3px; }
+.site-footer a:hover { color: var(--marigold); }
+
+/* ---------- Journey tracker ---------- */
+/* a slim strip that slides out from under the header, so it never covers content */
+.tracker {
+  position: fixed;
+  top: 3.8rem;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.45rem var(--edge);
+  background: rgba(15, 19, 48, 0.94);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;          /* fully hidden when off, even though the header above is see-through */
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s ease, visibility 0s linear 0.5s;
+}
+.tracker.is-on {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s ease, visibility 0s;
+}
+
+.tracker__text { flex: none; display: flex; gap: 0.75rem; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.tracker__place { color: var(--marigold); }
+
+.tracker__line { position: relative; flex: 1; height: 1.4rem; --p: 0; }
+.tracker__line::before {            /* the dashed road ahead */
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.35);
+}
+.tracker__fill {                    /* the part already travelled */
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  width: calc(var(--p) * 100%);
+  margin-top: -1px;
+  background: var(--marigold);
+  transition: width 0.3s ease-out;
+}
+.tracker__stop {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid var(--indigo-deep);
+}
+.tracker__plane {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  transform: translate(-50%, -50%);
+  transition: left 0.3s ease-out;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
+/* ==========================================================
+   Motion. Everything below only applies when the visitor has
+   not asked their device for reduced motion, and starting
+   states only apply when the script is running to finish them.
+   ========================================================== */
+/* ==========================================================
+   Motion. These rules apply when the page is in full-motion
+   mode (html has the class "motion-on"). The head script sets it
+   from the visitor's choice, or from their device setting, and the
+   footer switch lets them change it. In calm mode the page simply
+   shows its finished state.
+   ========================================================== */
+  /* hero headline: each word rises into place */
+  .motion-on h1 { visibility: hidden; }
+  .motion-on h1.is-split { visibility: visible; }
+  .motion-on h1 .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .motion-on h1 .w > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 0.95s var(--ease-out) forwards;
+    animation-delay: calc(0.25s + var(--i) * 0.09s);
+  }
+
+  .motion-on .hero__lede,
+  .motion-on .hero .button,
+  .motion-on .hero__tabs {
+    opacity: 0;
+    animation: fade-up 0.9s var(--ease-out) forwards;
+  }
+  .motion-on .hero__lede { animation-delay: 1.15s; }
+  .motion-on .hero .button { animation-delay: 1.3s; }
+  .motion-on .hero__tabs { animation-delay: 1.45s; }
+
+  /* generic scroll reveal */
+  .motion-on [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s ease, transform 0.9s var(--ease-out);
+    transition-delay: var(--d, 0s);
+  }
+  .motion-on [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* big place names: letters rise one after another */
+  .motion-on .band h2 .ch {
+    opacity: 0;
+    transform: translateY(55%);
+    transition: opacity 0.7s ease, transform 0.9s var(--ease-out);
+    transition-delay: calc(0.1s + var(--i) * 0.08s);
+  }
+  .motion-on .band.is-visible h2 .ch { opacity: 1; transform: none; }
+
+  .motion-on .band .chip,
+  .motion-on .band .band__tag {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s var(--ease-out);
+  }
+  .motion-on .band .chip { transition-delay: 0s; }
+  .motion-on .band .band__tag { transition-delay: 0.6s; }
+  .motion-on .band.is-visible .chip,
+  .motion-on .band.is-visible .band__tag { opacity: 1; transform: none; }
+
+  /* the passport stamp thumps down */
+  .motion-on .stamp {
+    opacity: 0;
+    transform: rotate(-40deg) scale(2.3);
+    transition: opacity 0.2s ease 0.7s, transform 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) 0.7s;
+  }
+  .motion-on .band.is-visible .stamp { opacity: 0.92; transform: rotate(-12deg) scale(1); }
+
+  /* the line above "Good to know" draws itself */
+  .motion-on .chapter__copy .note::before { transform: scaleX(0); transition: transform 1.1s var(--ease-out) 0.5s; }
+  .motion-on .chapter__copy.is-visible .note::before { transform: none; }
+
+  /* the coloured layer behind each arch slides out from behind the photo */
+  .motion-on .arch::before { transform: translate(0, 0); transition: transform 0.8s var(--ease-out) 0.5s; }
+  .motion-on .chapter__side.is-visible .arch::before { transform: translate(0.9rem, 0.9rem); }
+
+  /* facts slide in one by one */
+  .motion-on .facts div {
+    opacity: 0;
+    transform: translateX(-18px);
+    transition: opacity 0.6s ease, transform 0.7s var(--ease-out);
+  }
+  .motion-on .chapter__side.is-visible .facts div { opacity: 1; transform: none; }
+  .motion-on .chapter__side.is-visible .facts div:nth-child(1) { transition-delay: 0.6s; }
+  .motion-on .chapter__side.is-visible .facts div:nth-child(2) { transition-delay: 0.75s; }
+  .motion-on .chapter__side.is-visible .facts div:nth-child(3) { transition-delay: 0.9s; }
+
+  /* the board's rows appear like lines being added */
+  .motion-on .board__row {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.6s ease, background-color 0.2s ease, transform 0.8s var(--ease-out);
+  }
+  .motion-on .board.is-visible .board__row { opacity: 1; transform: none; }
+  .motion-on .board.is-visible .board__row:nth-of-type(1) { transition-delay: 0s, 0s, 0.1s; }
+  .motion-on .board.is-visible .board__row:nth-of-type(2) { transition-delay: 0.25s, 0s, 0.25s; }
+  .motion-on .board.is-visible .board__row:nth-of-type(3) { transition-delay: 0.4s, 0s, 0.4s; }
+
+  /* season bars grow up from the bottom */
+  .motion-on .seasons__row i {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 45ms + 0.3s);
+  }
+  .motion-on .seasons.is-visible .seasons__row i { transform: none; }
+
+  @keyframes rise { to { transform: none; } }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+/* calm mode: no flight path, no slide zoom, no parallax, no smooth scrolling */
+html:not(.motion-on) { scroll-behavior: auto; }
+html:not(.motion-on) .hero__flight { display: none; }
+html:not(.motion-on) .slide,
+html:not(.motion-on) .slide img,
+html:not(.motion-on) .button,
+html:not(.motion-on) .hero__tab,
+html:not(.motion-on) .site-header,
+html:not(.motion-on) .tracker,
+html:not(.motion-on) .tracker__plane,
+html:not(.motion-on) .tracker__fill { transition: none; }
+html:not(.motion-on) .slide img { transform: none; }
+html:not(.motion-on) .band__img { transform: scale(1.05); }
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 52rem) {
+  .hero__inner { grid-template-columns: 1fr auto; gap: 3rem; }
+  .hero__tabs { flex-direction: column; gap: 1.1rem; }
+
+  .board__head,
+  .board__row {
+    display: grid;
+    grid-template-columns: 6.5rem 1.1fr 1.5fr 1.4fr;
+    grid-template-areas: "day to see how";
+    gap: 1.5rem;
+  }
+  .board__head {
+    padding: 0.9rem 1.25rem 0.5rem 1.1rem;
+    margin-left: 6px;
+    font-size: 0.8rem;
+    color: rgba(242, 163, 27, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .board__row { padding: 1.15rem 1.25rem 1.15rem 1.1rem; }
+  .flap { font-size: 1.1rem; }
+
+  .chapter__body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: start;
+  }
+  .chapter__side { justify-self: end; width: 100%; }
+
+  .when__inner { grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(3rem, 7vw, 6rem); }
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 40rem) {
+  .site-header nav a:not(:last-child) { display: none; } /* the route board below links to each stop */
+  .wordmark { font-size: 1.1rem; }
+  .button { display: block; text-align: center; }
+  .facts div { grid-template-columns: 6.5rem 1fr; }
+  .flap { font-size: 0.85rem; }
+}

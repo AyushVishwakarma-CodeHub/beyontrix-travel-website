@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten days in India: a first-timer's route</title>
+  <meta name="description" content="Marble at sunrise, mirrors in a fort, houseboats at dusk. A ten-day route through India for first-time visitors: Agra, Jaipur and Kerala.">
+  <meta name="theme-color" content="#161b3d">
+
+  <!-- Runs before the page paints. It adds "js" so animated starting states only apply when the script can
+       finish them, and respects the device's reduce-motion setting. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var deviceReduces = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      root.classList.add("js");
+      if (!deviceReduces) root.classList.add("motion-on");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Pointed arch used to crop the smaller photos. Coordinates run 0 to 1,
+       so it scales to whatever box it is applied to. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <clipPath id="arch-shape" clipPathUnits="objectBoundingBox">
+      <path d="M0 1V0.44C0 0.26 0.3 0.13 0.5 0C0.7 0.13 1 0.26 1 0.44V1Z"/>
+    </clipPath>
+  </svg>
+
+  <a class="skip" href="#route">Skip to the route</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">Ten days in India <span lang="hi">भारत</span></a>
+    <nav aria-label="Main">
+      <a href="#agra">Agra</a>
+      <a href="#jaipur">Jaipur</a>
+      <a href="#kerala">Kerala</a>
+      <a href="#when">When to go</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO: three photos that change every few seconds, one per stop -->
+    <section class="hero" id="top">
+      <div class="hero__slides">
+        <figure class="slide is-active">
+          <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+               alt="The Taj Mahal, a white marble mausoleum in Agra"
+               width="2000" height="1315" fetchpriority="high">
+        </figure>
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+               alt="Amber Fort on its hill near Jaipur"
+               width="2000" height="1250">
+        </figure>
+        <figure class="slide">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+               alt="A houseboat on the Kerala backwaters"
+               width="2000" height="1333">
+        </figure>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <!-- a plane draws a dashed flight path across the top of the hero.
+           The dashes are revealed by a mask, and the plane follows the same path,
+           both on the same 12 second clock so they stay together. -->
+      <svg class="hero__flight" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="flight-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+            <path d="M-40 330 C 300 110, 600 340, 900 170 S 1300 50, 1500 140"
+                  pathLength="1" fill="none" stroke="#fff" stroke-width="14"
+                  stroke-dasharray="1" stroke-dashoffset="1">
+              <animate attributeName="stroke-dashoffset" from="1" to="0" dur="12s" repeatCount="indefinite"/>
+            </path>
+          </mask>
+        </defs>
+        <path id="flight-path" d="M-40 330 C 300 110, 600 340, 900 170 S 1300 50, 1500 140"
+              fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2.5"
+              stroke-dasharray="2 14" stroke-linecap="round" mask="url(#flight-mask)"/>
+        <g>
+          <path transform="scale(1.7)" fill="#fff"
+                d="M14 0 L2 -3 L-3 -12 L-6 -12 L-3 -2 L-10 -2 L-12 -6 L-14 -6 L-12 0 L-14 6 L-12 6 L-10 2 L-3 2 L-6 12 L-3 12 L2 3 Z"/>
+          <animateMotion dur="12s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#flight-path"/>
+          </animateMotion>
+        </g>
+      </svg>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <h1>Marble at sunrise, mirrors in a fort, houseboats at dusk.</h1>
+          <p class="hero__lede">Your first ten days in India: Agra, Jaipur and Kerala, in the order that works best.</p>
+          <a class="button" href="#route">See the route</a>
+        </div>
+
+        <div class="hero__tabs" role="group" aria-label="Choose a photo">
+          <button type="button" class="hero__tab is-active" aria-pressed="true">Agra</button>
+          <button type="button" class="hero__tab" aria-pressed="false">Jaipur</button>
+          <button type="button" class="hero__tab" aria-pressed="false">Kerala</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE ROUTE, as a departures board. Each row links to its chapter. -->
+    <section class="route" id="route">
+      <div class="route__inner">
+        <header class="route__intro" data-reveal>
+          <h2>Ten days, three stops.</h2>
+          <p>Fly into Delhi and take a train or car to Agra. Continue to Jaipur by road, then fly south to Kochi, the gateway to the backwaters.</p>
+        </header>
+
+        <div class="board" data-board>
+          <div class="board__head" aria-hidden="true">
+            <span>Day</span><span>To</span><span>Don't miss</span><span>Getting there</span>
+          </div>
+
+          <a class="board__row board__row--agra" href="#agra">
+            <span class="board__day"><span class="flapword" data-flap="1–2"><span class="sr-only">Days 1 and 2</span></span></span>
+            <span class="board__to"><span class="flapword" data-flap="AGRA"><span class="sr-only">Agra</span></span></span>
+            <span class="board__see"><span class="flapword" data-flap="TAJ MAHAL"><span class="sr-only">Taj Mahal</span></span></span>
+            <span class="board__how">Fast train or road from Delhi</span>
+          </a>
+
+          <a class="board__row board__row--jaipur" href="#jaipur">
+            <span class="board__day"><span class="flapword" data-flap="3–5"><span class="sr-only">Days 3 to 5</span></span></span>
+            <span class="board__to"><span class="flapword" data-flap="JAIPUR"><span class="sr-only">Jaipur</span></span></span>
+            <span class="board__see"><span class="flapword" data-flap="AMBER FORT"><span class="sr-only">Amber Fort</span></span></span>
+            <span class="board__how">By road from Agra, 4 to 5 hours</span>
+          </a>
+
+          <a class="board__row board__row--kerala" href="#kerala">
+            <span class="board__day"><span class="flapword" data-flap="6–10"><span class="sr-only">Days 6 to 10</span></span></span>
+            <span class="board__to"><span class="flapword" data-flap="KERALA"><span class="sr-only">Kerala</span></span></span>
+            <span class="board__see"><span class="flapword" data-flap="BACKWATERS"><span class="sr-only">The backwaters</span></span></span>
+            <span class="board__how">Fly to Kochi, then road to Alappuzha</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: AGRA -->
+    <section class="chapter chapter--agra" id="agra">
+      <header class="band">
+        <img class="band__img"
+             src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+             alt="The Taj Mahal and its gardens in Agra"
+             width="2000" height="1315" loading="lazy">
+        <div class="band__shade" aria-hidden="true"></div>
+
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><path id="ring-agra" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text font-size="10.5" font-weight="600" fill="currentColor"><textPath href="#ring-agra" textLength="270" lengthAdjust="spacing">AGRA · INDIA · DAYS 1–2 · ARRIVED ·</textPath></text>
+          <text x="60" y="68" text-anchor="middle" font-size="22" fill="currentColor" font-family="Rozha One, serif">आगरा</text>
+        </svg>
+
+        <div class="band__text">
+          <p class="chip">Days 1 and 2</p>
+          <h2 data-letters>Agra</h2>
+          <p class="band__tag">Where Mughal emperors built in marble and red sandstone.</p>
+        </div>
+      </header>
+
+      <div class="chapter__body">
+        <div class="chapter__copy" data-reveal>
+          <h3>The Taj Mahal <span lang="hi">ताज महल</span></h3>
+          <p>Emperor Shah Jahan built the Taj Mahal in the 1600s as a tomb for his wife, Mumtaz Mahal. Photos flatten it. In person, the white marble shifts colour with the light, and the inlaid stonework up close is the part most people remember.</p>
+          <p>Spend the afternoon at Agra Fort, a red sandstone fortress with views back across the river to the Taj.</p>
+          <p class="note"><strong>Good to know.</strong> The Taj Mahal is closed to visitors on Fridays, so plan around that. Book your ticket online and arrive when the gates open.</p>
+        </div>
+
+        <aside class="chapter__side" data-reveal style="--d: 0.15s">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                 alt="The Taj Mahal seen from its gardens"
+                 width="1000" height="1250" loading="lazy">
+          </div>
+          <dl class="facts">
+            <div><dt>Time needed</dt><dd>Two days</dd></div>
+            <div><dt>Getting there</dt><dd>From Delhi, about 2 hours by fast train or 3 to 4 by road</dd></div>
+            <div><dt>Best moment</dt><dd>Sunrise, when the light is soft and the crowds are thinner</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: JAIPUR -->
+    <section class="chapter chapter--jaipur" id="jaipur">
+      <header class="band">
+        <img class="band__img"
+             src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+             alt="Amber Fort on its hill near Jaipur"
+             width="1000" height="1250" loading="lazy">
+        <div class="band__shade" aria-hidden="true"></div>
+
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><path id="ring-jaipur" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text font-size="10.5" font-weight="600" fill="currentColor"><textPath href="#ring-jaipur" textLength="270" lengthAdjust="spacing">JAIPUR · INDIA · DAYS 3–5 · ARRIVED ·</textPath></text>
+          <text x="60" y="68" text-anchor="middle" font-size="22" fill="currentColor" font-family="Rozha One, serif">जयपुर</text>
+        </svg>
+
+        <div class="band__text">
+          <p class="chip">Days 3 to 5</p>
+          <h2 data-letters>Jaipur</h2>
+          <p class="band__tag">The Pink City: forts, palaces and bazaars in Rajasthan.</p>
+        </div>
+      </header>
+
+      <div class="chapter__body">
+        <div class="chapter__copy" data-reveal>
+          <h3>Amber Fort <span lang="hi">आमेर किला</span></h3>
+          <p>Amber Fort sits on a hill about 11 km from central Jaipur, built from red sandstone and white marble. Walk up through the courtyards to the Sheesh Mahal, a hall covered in mirror work.</p>
+          <p>Use the other days for the City Palace, the bazaars and the Hawa Mahal, a pink sandstone front pierced by nearly a thousand small windows.</p>
+          <p class="note"><strong>Good to know.</strong> Go before 9 am to beat the heat and the tour buses. Walk up rather than ride an elephant, since the rides are widely criticised on animal-welfare grounds.</p>
+        </div>
+
+        <aside class="chapter__side" data-reveal style="--d: 0.15s">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                 alt="Amber Fort on its hill near Jaipur"
+                 width="2000" height="1250" loading="lazy">
+          </div>
+          <dl class="facts">
+            <div><dt>Time needed</dt><dd>Three days</dd></div>
+            <div><dt>Getting there</dt><dd>From Agra, 4 to 5 hours by road</dd></div>
+            <div><dt>Best moment</dt><dd>Early morning, at the fort and at the sunlit Hawa Mahal</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: KERALA -->
+    <section class="chapter chapter--kerala" id="kerala">
+      <header class="band">
+        <img class="band__img"
+             src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+             alt="A houseboat on the Kerala backwaters"
+             width="2000" height="1333" loading="lazy">
+        <div class="band__shade" aria-hidden="true"></div>
+
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><path id="ring-kerala" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text font-size="10.5" font-weight="600" fill="currentColor"><textPath href="#ring-kerala" textLength="270" lengthAdjust="spacing">KERALA · INDIA · DAYS 6–10 · ARRIVED ·</textPath></text>
+          <text x="60" y="68" text-anchor="middle" font-size="20" fill="currentColor">കേരളം</text>
+        </svg>
+
+        <div class="band__text">
+          <p class="chip">Days 6 to 10</p>
+          <h2 data-letters>Kerala</h2>
+          <p class="band__tag">Slow water, green banks and a long exhale after the north.</p>
+        </div>
+      </header>
+
+      <div class="chapter__body">
+        <div class="chapter__copy" data-reveal>
+          <h3>The backwaters of Alappuzha <span lang="ml">കായൽ</span></h3>
+          <p>Behind the coast, canals, lagoons and rivers wind through paddy fields and coconut groves. Alappuzha is the easiest base. Old rice barges, called kettuvallam, now carry travellers past village jetties at walking pace.</p>
+          <p>End the trip in Fort Kochi, where fishermen still work huge cantilevered nets along the shore.</p>
+          <p class="note"><strong>Good to know.</strong> A day cruise or a village canoe shows you the same canals for much less than an overnight houseboat.</p>
+        </div>
+
+        <aside class="chapter__side" data-reveal style="--d: 0.15s">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                 alt="The Kerala backwaters, a network of calm canals and lagoons"
+                 width="1000" height="1250" loading="lazy">
+          </div>
+          <dl class="facts">
+            <div><dt>Time needed</dt><dd>Five days</dd></div>
+            <div><dt>Getting there</dt><dd>Fly to Kochi. Alappuzha is about two hours by road</dd></div>
+            <div><dt>Best moment</dt><dd>Late afternoon, when the light softens over the water</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- THE ONE TIP -->
+    <section class="when" id="when">
+      <div class="when__inner">
+        <div class="when__text" data-reveal>
+          <h2>One tip before you book: travel between November and February.</h2>
+          <p>Northern India is hot from April to June and wet from July to September. Kerala's heaviest rain falls from June to September. Winter is the one window when all three stops are comfortable.</p>
+        </div>
+
+        <div class="seasons" data-reveal data-seasons>
+          <div class="seasons__months" aria-hidden="true">
+            <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+          </div>
+
+          <p class="seasons__label">Agra and Jaipur</p>
+          <div class="seasons__row" role="img" aria-label="Agra and Jaipur: comfortable from October to March, hot from April to June, rainy from July to September.">
+            <i class="good"></i><i class="good"></i><i class="good"></i><i class="hot"></i><i class="hot"></i><i class="hot"></i><i class="rain"></i><i class="rain"></i><i class="rain"></i><i class="good"></i><i class="good"></i><i class="good"></i>
+          </div>
+
+          <p class="seasons__label">Kerala</p>
+          <div class="seasons__row" role="img" aria-label="Kerala: comfortable from October to February, hot in March, April and May, rainy from June to September.">
+            <i class="good"></i><i class="good"></i><i class="hot"></i><i class="hot"></i><i class="hot"></i><i class="rain"></i><i class="rain"></i><i class="rain"></i><i class="rain"></i><i class="good"></i><i class="good"></i><i class="good"></i>
+          </div>
+
+          <ul class="seasons__legend">
+            <li><i class="good"></i>Comfortable</li>
+            <li><i class="hot"></i>Hot</li>
+            <li><i class="rain"></i>Rainy</li>
+          </ul>
+          <p class="seasons__note">A rough guide. Dates shift from year to year, and winter mornings in the north can be cold and foggy.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="site-footer__grid">
+      <div>
+        <p class="footer__title">Ten days in India</p>
+        <p>A first-timer's route through Agra, Jaipur and Kerala.</p>
+      </div>
+      <div>
+        <p class="footer__title">Designed by Ayush Raj</p>
+        <p><a href="https://ayushrajvishwakarma.in/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          &middot;
+          <a href="https://www.linkedin.com/in/ayushraj2908" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Journey tracker: a small plane that moves along a ten-day line as you scroll -->
+  <aside class="tracker" aria-hidden="true">
+    <div class="tracker__text">
+      <span class="tracker__day">Day 1 of 10</span>
+      <span class="tracker__place">Agra</span>
+    </div>
+    <div class="tracker__line">
+      <span class="tracker__fill"></span>
+      <i class="tracker__stop" style="left: 10%; --c: var(--marigold)"></i>
+      <i class="tracker__stop" style="left: 35%; --c: var(--rose)"></i>
+      <i class="tracker__stop" style="left: 75%; --c: #3f9a6f"></i>
+      <svg class="tracker__plane" viewBox="-16 -14 32 28" width="20" height="18">
+        <path fill="#fff" d="M14 0 L2 -3 L-3 -12 L-6 -12 L-3 -2 L-10 -2 L-12 -6 L-14 -6 L-12 0 L-14 6 L-12 6 L-10 2 L-3 2 L-6 12 L-3 12 L2 3 Z"/>
+      </svg>
+    </div>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
